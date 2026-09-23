@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://devbrew.app"),
+  metadataBase: new URL("https://getdevbrew.vercel.app"),
   title: {
     default: "DevBrew - Free YouTube to MP3 & Media Downloader",
     template: "%s | DevBrew",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     title: "DevBrew - Free YouTube to MP3 & Media Downloader",
     description:
       "Download videos and audio from YouTube, TikTok, Instagram, Twitter / X, and SoundCloud without watermarks or ads.",
-    url: "https://devbrew.app",
+    url: "https://getdevbrew.vercel.app",
     siteName: "DevBrew",
     locale: "en_US",
     type: "website",
@@ -88,7 +88,10 @@ export const metadata: Metadata = {
     images: ["/banner.png"],
   },
   alternates: {
-    canonical: "https://devbrew.app",
+    canonical: "https://getdevbrew.vercel.app",
+  },
+  verification: {
+    google: "Ma9zNKrnRDgOafD3KKmvRwkxJkbg63tWEgIjWbP2jUM",
   },
 }
 

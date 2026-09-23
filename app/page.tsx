@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   description: tool.metaDescription,
   keywords: tool.keywords,
   alternates: {
-    canonical: "https://devbrew.app",
+    canonical: "https://getdevbrew.vercel.app",
   },
   openGraph: {
     title: tool.metaTitle,
     description: tool.metaDescription,
-    url: "https://devbrew.app",
+    url: "https://getdevbrew.vercel.app",
     siteName: "DevBrew",
     type: "website",
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <SeoSchema tool={tool} url="https://devbrew.app" />
+      <SeoSchema tool={tool} url="https://getdevbrew.vercel.app" />
       <ToolPageClient tool={tool} />
     </>
   )

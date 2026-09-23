@@ -6,7 +6,7 @@ interface SeoSchemaProps {
   url?: string
 }
 
-export function SeoSchema({ tool, url = "https://devbrew.app" }: SeoSchemaProps) {
+export function SeoSchema({ tool, url = "https://getdevbrew.vercel.app" }: SeoSchemaProps) {
   const currentUrl =
     tool.slug === "youtube-to-mp3" ? url : `${url}/${tool.slug}`
 

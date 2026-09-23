@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const canonicalUrl = `https://devbrew.app/${tool.slug}`
+  const canonicalUrl = `https://getdevbrew.vercel.app/${tool.slug}`
 
   return {
     title: tool.metaTitle,
@@ -67,7 +67,7 @@ export default async function ToolPage({ params }: PageProps) {
 
   return (
     <>
-      <SeoSchema tool={tool} url="https://devbrew.app" />
+      <SeoSchema tool={tool} url="https://getdevbrew.vercel.app" />
       <ToolPageClient tool={tool} />
     </>
   )
