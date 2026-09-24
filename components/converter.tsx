@@ -16,7 +16,7 @@ export function Converter({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: ConverterPr
     url: "https://www.youtube.com/watch?v=LU_K4CXOkQY",
   }
 
-  const [url, setUrl] = React.useState(initialSample.url)
+  const [url, setUrl] = React.useState("")
   const [format, setFormat] = React.useState(tool.defaultFormat)
   const [dropdownOpen, setDropdownOpen] = React.useState(false)
   const [state, setState] = React.useState<"idle" | "fetching" | "converting" | "ready">("idle")
@@ -32,7 +32,7 @@ export function Converter({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: ConverterPr
       title: "$100,000/month solo",
       url: "https://www.youtube.com/watch?v=LU_K4CXOkQY",
     }
-    setUrl(s.url)
+    setUrl("")
     setVideoTitle(s.title)
     setFormat(tool.defaultFormat)
     setState("idle")
@@ -313,9 +313,9 @@ export function Converter({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: ConverterPr
                     href="https://buymeacoffee.com/devcrew"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-neutral-100 text-neutral-800 transition-colors hover:bg-neutral-200 dark:bg-[#3c2f26] dark:text-neutral-100 dark:hover:bg-[#48392e] px-5 text-sm font-semibold sm:w-auto border border-neutral-200/80 dark:border-transparent"
+                    className="group flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#d9a52e] bg-transparent px-5 text-sm font-semibold text-[#a56f08] transition-all hover:-translate-y-0.5 hover:bg-[#fff8df] active:translate-y-0 dark:border-[#8f6c24] dark:bg-transparent dark:text-[#f4c95d] dark:hover:bg-[#251f13] sm:w-auto"
                   >
-                    <Coffee className="h-4 w-4 text-[#b47b53]" />
+                    <Coffee className="animate-coffee-cup h-4 w-4 text-[#8a5a08] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 dark:text-[#f4c95d]" />
                     <span>Buy me a coffee</span>
                   </a>
 
@@ -337,15 +337,15 @@ export function Converter({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: ConverterPr
 
       {/* Coffee Support Banner Pill */}
       <div className="mt-[20px] flex justify-center">
-        <p className="flex w-fit max-w-full items-center gap-2 rounded-xl border border-neutral-200/90 bg-white px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-neutral-800 shadow-sm transition-colors dark:border-neutral-700/80 dark:bg-[#181513] dark:text-neutral-200">
-          <Coffee className="h-4 w-4 shrink-0 text-[#b47b53]" />
+        <p className="group flex w-fit max-w-full items-center gap-2 rounded-xl border border-[#ead18a] bg-[#fff8df] px-4 py-2.5 text-center text-xs font-medium text-[#4c3917] shadow-sm transition-colors hover:border-[#d9a52e] sm:text-sm dark:border-[#5a481f] dark:bg-[#251f13] dark:text-[#f6e6b4]">
+          <Coffee className="animate-coffee-cup h-4 w-4 shrink-0 text-[#c28a13] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 dark:text-[#f4c95d]" />
           <span>
             I do not run ads, please{" "}
             <a
               href="https://buymeacoffee.com/devcrew"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-[#b47b53] underline transition-opacity hover:opacity-85"
+              className="font-semibold text-[#a56f08] underline decoration-[#d9a52e] underline-offset-2 transition-colors hover:text-[#7c5908] dark:text-[#f4c95d] dark:hover:text-[#ffe08a]"
             >
               buy me a coffee
             </a>{" "}

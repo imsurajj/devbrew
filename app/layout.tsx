@@ -127,6 +127,20 @@ gtag('js', new Date());
 
 gtag('config', 'G-7V1QPZ9GYF');`}
         </Script>
+        <Script
+          id="bmc-widget"
+          strategy="afterInteractive"
+          data-name="BMC-Widget"
+          data-cfasync="false"
+          src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+          data-id="devcrew"
+          data-description="Support DevBrew and keep fast, ad-free conversions running."
+          data-message="Enjoying DevBrew? Buy me a coffee and help keep fast, ad-free conversions running."
+          data-color="#FF813F"
+          data-position="Right"
+          data-x_margin="18"
+          data-y_margin="18"
+        />
       </body>
     </html>
   )
