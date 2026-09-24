@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 export const metadata: Metadata = {
   title: "Privacy Policy - Free YouTube to MP3 & Video Downloader",
   description:
-    "Privacy Policy for our free online media downloader. Learn how we protect your privacy with zero registration, zero tracking cookies, and ephemeral file handling.",
+    "Privacy Policy for our free online media downloader. Learn how we protect your privacy with zero registration, ephemeral file handling, and limited analytics.",
   keywords: [
     "privacy policy",
     "safe youtube downloader",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Privacy Policy - Free Media Downloader & Video/Audio Converter",
     description:
-      "We believe in maximum privacy: no sign-ups, no tracking cookies, and ephemeral media conversion.",
+      "We believe in maximum privacy: no sign-ups, ephemeral media conversion, and no sale of personal data.",
     url: "https://getdevbrew.vercel.app/privacy",
     siteName: "Media Downloader",
     type: "website",
@@ -148,7 +148,16 @@ export default function PrivacyPage() {
 
             <section className="space-y-2">
               <h2 className="text-base sm:text-lg font-bold text-foreground">
-                4. Third-Party Links & Services
+                4. Analytics
+              </h2>
+              <p>
+                We use privacy-focused site analytics (including Google Analytics and Vercel Analytics) to understand aggregate traffic such as page views and referring sources. These tools may set cookies or collect device and usage data as described in their respective privacy policies. We do not use analytics for behavioral advertising or sell personal data.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-base sm:text-lg font-bold text-foreground">
+                5. Third-Party Links & Services
               </h2>
               <p>
                 Our tools interact with public third-party APIs and content distribution networks (such as YouTube, TikTok, and Instagram). We encourage you to review the terms and privacy notices of those platforms when using their respective services.
@@ -157,7 +166,7 @@ export default function PrivacyPage() {
 
             <section className="space-y-2">
               <h2 className="text-base sm:text-lg font-bold text-foreground">
-                5. Contacting Us
+                6. Contacting Us
               </h2>
               <p>
                 If you have questions about this Privacy Policy or wish to request information, please visit our{" "}

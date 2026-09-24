@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Plus_Jakarta_Sans } from "next/font/google"
+import Script from "next/script"
 import "./globals.css"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -115,6 +116,17 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground transition-colors selection:bg-[#b47b53]/30 selection:text-[#b47b53]">
         <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-7V1QPZ9GYF"
+        />
+        <Script id="google-analytics">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-7V1QPZ9GYF');`}
+        </Script>
       </body>
     </html>
   )
