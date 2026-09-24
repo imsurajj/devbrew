@@ -3,9 +3,24 @@
 import * as React from "react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "motion/react"
-import { X, ArrowUpRight, ChevronDown, Sun, Moon } from "lucide-react"
+import { X, ArrowUpRight, ChevronDown, ChevronRight, Sun, Moon } from "lucide-react"
 import { useTheme } from "./theme-provider"
 import { ALL_TOOLS_LIST } from "@/lib/tools-config"
+
+const PLATFORM_ICONS: Record<string, string> = {
+  YouTube: "https://cdn.simpleicons.org/youtube",
+  TikTok: "https://cdn.simpleicons.org/tiktok",
+  Instagram: "https://cdn.simpleicons.org/instagram",
+  Twitter: "https://cdn.simpleicons.org/x",
+  SoundCloud: "https://cdn.simpleicons.org/soundcloud",
+}
+
+const DARK_PLATFORM_ICONS: Record<string, string> = {
+  TikTok: "https://cdn.simpleicons.org/tiktok/ffffff",
+  Twitter: "https://cdn.simpleicons.org/x/ffffff",
+}
+
+const PLATFORMS = Array.from(new Set(ALL_TOOLS_LIST.map((tool) => tool.platform)))
 
 interface MobileNavProps {
   isOpen: boolean
@@ -23,14 +38,14 @@ export function MobileNav({
   const { theme, toggleTheme } = useTheme()
   // Closed by default per user request
   const [platformsOpen, setPlatformsOpen] = React.useState(false)
-  const [formatsOpen, setFormatsOpen] = React.useState(false)
+  const [openPlatform, setOpenPlatform] = React.useState<string | null>(null)
 
   // Reset dropdowns when menu closes/opens
   React.useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden"
       setPlatformsOpen(false)
-      setFormatsOpen(false)
+      setOpenPlatform(null)
     } else {
       document.body.style.overflow = "unset"
     }
@@ -90,10 +105,10 @@ export function MobileNav({
             </div>
           </div>
 
-          {/* Links list - Compact items, closed by default, clean nested accordions */}
-          <div className="flex-1 overflow-y-auto px-6 py-3 divide-y divide-neutral-800/40">
+          {/* Links list - compact and quiet on small screens */}
+          <div className="flex-1 overflow-y-auto px-5 py-3 divide-y divide-neutral-800/40">
             {/* Platforms Accordion */}
-            <div className="py-3">
+            <div className="py-2.5">
               <button
                 type="button"
                 onClick={() => setPlatformsOpen(!platformsOpen)}
@@ -113,89 +128,73 @@ export function MobileNav({
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="overflow-hidden pl-2 pt-2 space-y-1"
+                    className="overflow-hidden pl-0.5 pt-2"
                   >
-                    {ALL_TOOLS_LIST.map((tool) => {
-                      const href = tool.slug === "youtube-to-mp3" ? "/" : `/${tool.slug}`
-                      const isActive =
-                        currentSlug === tool.slug ||
-                        (!currentSlug && tool.slug === "youtube-to-mp3")
+                    {PLATFORMS.map((platform) => {
+                      const isOpen = openPlatform === platform
+                      const platformTools = ALL_TOOLS_LIST.filter((tool) => tool.platform === platform)
                       return (
-                        <Link
-                          key={tool.slug}
-                          href={href}
-                          onClick={onClose}
-                          className={`flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${isActive
-                              ? "bg-[#b47b53]/20 text-[#c4865c] font-semibold"
-                              : "text-neutral-400 hover:text-white hover:bg-neutral-800/40"
+                        <div key={platform}>
+                          <button
+                            type="button"
+                            onClick={() => setOpenPlatform(isOpen ? null : platform)}
+                            className={`group flex w-full items-center justify-between rounded-md px-2.5 py-3 text-left text-sm font-semibold transition-colors ${isOpen
+                              ? "bg-neutral-800/45 text-[#c4865c]"
+                              : "text-neutral-300 hover:bg-neutral-800/40 hover:text-white"
                             }`}
-                        >
-                          <span className="flex items-center gap-2">
-                            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#b47b53]" />
-                            {tool.name}
-                          </span>
-                          <span className="text-[10px] text-neutral-500 uppercase font-mono">
-                            {tool.platform}
-                          </span>
-                        </Link>
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <img
+                                src={theme === "dark" && DARK_PLATFORM_ICONS[platform]
+                                  ? DARK_PLATFORM_ICONS[platform]
+                                  : PLATFORM_ICONS[platform]}
+                                width="18"
+                                height="18"
+                                alt=""
+                                className="h-[18px] w-[18px] object-contain transition-transform duration-200 group-hover:scale-110"
+                              />
+                              {platform}
+                            </span>
+                            <ChevronRight
+                              className={`h-4 w-4 text-neutral-500 transition-transform duration-200 ${isOpen ? "rotate-90 text-[#b47b53]" : "group-hover:translate-x-0.5"
+                                }`}
+                            />
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {isOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.18, ease: "easeOut" }}
+                                className="overflow-hidden pl-8"
+                              >
+                                {platformTools.map((tool) => {
+                                  const href = tool.slug === "youtube-to-mp3" ? "/" : `/${tool.slug}`
+                                  const isActive =
+                                    currentSlug === tool.slug ||
+                                    (!currentSlug && tool.slug === "youtube-to-mp3")
+                                  return (
+                                    <Link
+                                      key={tool.slug}
+                                      href={href}
+                                      onClick={onClose}
+                                      className={`block border-l py-2 pl-3 text-sm transition-colors ${isActive
+                                        ? "border-[#b47b53] text-[#c4865c] font-semibold"
+                                        : "border-neutral-800 text-neutral-400 hover:border-neutral-600 hover:text-white"
+                                        }`}
+                                    >
+                                      {tool.name}
+                                    </Link>
+                                  )
+                                })}
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
                       )
                     })}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Formats Accordion */}
-            <div className="py-3">
-              <button
-                type="button"
-                onClick={() => setFormatsOpen(!formatsOpen)}
-                className="flex w-full items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
-              >
-                <span>Formats</span>
-                <ChevronDown
-                  className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${formatsOpen ? "rotate-180 text-[#b47b53]" : ""
-                    }`}
-                />
-              </button>
-
-              <AnimatePresence>
-                {formatsOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden pl-2 pt-2 space-y-1"
-                  >
-                    <Link
-                      href="/"
-                      onClick={onClose}
-                      className="block py-1.5 px-2.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40"
-                    >
-                      MP3 Audio (320kbps)
-                    </Link>
-                    <Link
-                      href="/youtube-to-mp4"
-                      onClick={onClose}
-                      className="block py-1.5 px-2.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40"
-                    >
-                      MP4 Video (1080p & 4K)
-                    </Link>
-                    <Link
-                      href="/tiktok-downloader"
-                      onClick={onClose}
-                      className="block py-1.5 px-2.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40"
-                    >
-                      TikTok No Watermark MP4
-                    </Link>
-                    <Link
-                      href="/instagram-downloader"
-                      onClick={onClose}
-                      className="block py-1.5 px-2.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40"
-                    >
-                      Instagram Reels MP4 & Audio
-                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -206,10 +205,9 @@ export function MobileNav({
               <a
                 href="#how-it-works"
                 onClick={onClose}
-                className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
+                className="block text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
               >
                 <span>How it works</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
               </a>
             </div>
 
@@ -218,10 +216,9 @@ export function MobileNav({
               <Link
                 href="/blog"
                 onClick={onClose}
-                className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
+                className="block text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
               >
                 <span>Guides & Blog</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
               </Link>
             </div>
 
@@ -230,10 +227,9 @@ export function MobileNav({
               <Link
                 href="/faq"
                 onClick={onClose}
-                className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
+                className="block text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
               >
                 <span>FAQ</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
               </Link>
             </div>
 
@@ -242,10 +238,9 @@ export function MobileNav({
               <Link
                 href="/contact"
                 onClick={onClose}
-                className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
+                className="block text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
               >
                 <span>Contact & Support</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
               </Link>
             </div>
           </div>

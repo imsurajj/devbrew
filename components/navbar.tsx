@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Sun, Moon, Menu, ChevronDown, ArrowRight } from "lucide-react"
+import { Sun, Moon, Menu, ChevronDown, ChevronRight } from "lucide-react"
 import { motion, AnimatePresence } from "motion/react"
 import { useTheme } from "./theme-provider"
 import { ALL_TOOLS_LIST } from "@/lib/tools-config"
@@ -12,27 +12,34 @@ interface NavbarProps {
   currentSlug?: string
 }
 
+const TOOLS_BY_PLATFORM = ALL_TOOLS_LIST.reduce<Record<string, typeof ALL_TOOLS_LIST>>(
+  (groups, tool) => {
+    const platformTools = groups[tool.platform] || []
+    platformTools.push(tool)
+    groups[tool.platform] = platformTools
+    return groups
+  },
+  {},
+)
+
 const PLATFORM_ICONS: Record<string, string> = {
-  YouTube: "🎬",
-  TikTok: "🎵",
-  Instagram: "📸",
-  Twitter: "🐦",
-  SoundCloud: "🎧",
+  YouTube: "https://cdn.simpleicons.org/youtube",
+  TikTok: "https://cdn.simpleicons.org/tiktok",
+  Instagram: "https://cdn.simpleicons.org/instagram",
+  Twitter: "https://cdn.simpleicons.org/x",
+  SoundCloud: "https://cdn.simpleicons.org/soundcloud",
 }
 
-const PLATFORM_DESCS: Record<string, string> = {
-  "youtube-to-mp3": "Extract 320kbps MP3 audio",
-  "youtube-to-mp4": "Download 1080p/4K video",
-  "tiktok-downloader": "Save without watermark",
-  "instagram-downloader": "Reels, Stories & Carousels",
-  "twitter-downloader": "Videos & looping GIFs",
-  "soundcloud-downloader": "Tracks, sets & podcasts",
+const DARK_PLATFORM_ICONS: Record<string, string> = {
+  TikTok: "https://cdn.simpleicons.org/tiktok/ffffff",
+  Twitter: "https://cdn.simpleicons.org/x/ffffff",
 }
 
 export function Navbar({ currentSlug }: NavbarProps) {
   const { theme, toggleTheme } = useTheme()
   const [mobileNavOpen, setMobileNavOpen] = React.useState(false)
   const [platformsOpen, setPlatformsOpen] = React.useState(false)
+  const [activePlatform, setActivePlatform] = React.useState<string | null>(null)
 
   const platformsTimerRef = React.useRef<NodeJS.Timeout | null>(null)
   const platformsRef = React.useRef<HTMLDivElement>(null)
@@ -49,6 +56,7 @@ export function Navbar({ currentSlug }: NavbarProps) {
     function handleClickOutside(event: MouseEvent) {
       if (platformsRef.current && !platformsRef.current.contains(event.target as Node)) {
         setPlatformsOpen(false)
+        setActivePlatform(null)
       }
     }
     document.addEventListener("mousedown", handleClickOutside)
@@ -70,6 +78,7 @@ export function Navbar({ currentSlug }: NavbarProps) {
     }
     platformsTimerRef.current = setTimeout(() => {
       setPlatformsOpen(false)
+      setActivePlatform(null)
     }, 2000)
   }
 
@@ -89,7 +98,7 @@ export function Navbar({ currentSlug }: NavbarProps) {
           <img
             src="/logo.png"
             alt="DevBrew logo"
-            className="h-7 w-7 rounded-lg object-contain"
+            className="h-7 w-7 rounded-lg bg-[#161311] object-contain p-0.5 ring-1 ring-[#b47b53]/50 dark:bg-[#161311]"
           />
           <span className="tracking-tight text-foreground font-black">DevBrew</span>
         </Link>
@@ -105,7 +114,10 @@ export function Navbar({ currentSlug }: NavbarProps) {
           >
             <button
               type="button"
-              onClick={() => setPlatformsOpen((prev) => !prev)}
+              onClick={() => {
+                setPlatformsOpen((prev) => !prev)
+                setActivePlatform(null)
+              }}
               className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${platformsOpen
                   ? "bg-neutral-200/60 dark:bg-neutral-800/80 text-foreground"
                   : "text-foreground/80 hover:bg-neutral-200/50 hover:text-foreground dark:hover:bg-neutral-800/60"
@@ -127,45 +139,74 @@ export function Navbar({ currentSlug }: NavbarProps) {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   onMouseEnter={handlePlatformsMouseEnter}
                   onMouseLeave={handlePlatformsMouseLeave}
-                  className="absolute left-0 top-full mt-2 w-[300px] overflow-hidden rounded-2xl border border-neutral-200/90 dark:border-neutral-800/80 bg-white/98 dark:bg-[#161311]/98 backdrop-blur-xl p-1.5 shadow-2xl z-50"
+                  className="absolute left-0 top-full z-[60] mt-2 w-[190px] max-w-[80vw] overflow-visible rounded-xl border border-neutral-200 bg-white p-1.5 shadow-lg dark:border-neutral-800 dark:bg-[#161311]"
                 >
-                  <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                    Download & Convert
-                  </div>
-                  <div className="space-y-0.5">
-                    {ALL_TOOLS_LIST.map((t) => {
-                      const href = t.slug === "youtube-to-mp3" ? "/" : `/${t.slug}`
-                      const isActive = currentSlug === t.slug || (!currentSlug && t.slug === "youtube-to-mp3")
-                      const icon = PLATFORM_ICONS[t.platform] || "🔗"
-                      const desc = PLATFORM_DESCS[t.slug] || ""
-                      return (
-                        <Link
-                          key={t.slug}
-                          href={href}
-                          onClick={() => setPlatformsOpen(false)}
-                          className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${isActive
-                              ? "bg-[#b47b53]/10 text-[#b47b53]"
-                              : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800/60"
-                            }`}
+                  <div className="relative">
+                    {Object.keys(TOOLS_BY_PLATFORM).map((platform, platformIndex) => (
+                      <button
+                        key={platform}
+                        type="button"
+                        onMouseEnter={() => setActivePlatform(platform)}
+                        onFocus={() => setActivePlatform(platform)}
+                        onClick={() => setActivePlatform(platform)}
+                        className={`group flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left text-xs font-semibold transition-colors ${activePlatform === platform
+                          ? "bg-neutral-100/60 text-foreground dark:bg-neutral-800/50"
+                          : "text-neutral-700 hover:bg-neutral-100/60 dark:text-neutral-300 dark:hover:bg-neutral-800/40"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <img
+                            src={theme === "dark" && DARK_PLATFORM_ICONS[platform]
+                              ? DARK_PLATFORM_ICONS[platform]
+                              : PLATFORM_ICONS[platform]}
+                            width="18"
+                            height="18"
+                            alt={platform}
+                            className="h-[18px] w-[18px] object-contain transition-transform duration-200 group-hover:scale-110"
+                          />
+                          <span>{platform}</span>
+                        </span>
+                        <ChevronRight className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </button>
+                    ))}
+
+                    <AnimatePresence mode="wait" initial={false}>
+                      {activePlatform && (
+                        <motion.div
+                          key={activePlatform}
+                          initial={{ opacity: 0, x: -6 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: 6 }}
+                          transition={{ duration: 0.16, ease: "easeOut" }}
+                          style={{
+                            top: `${Object.keys(TOOLS_BY_PLATFORM).indexOf(activePlatform) * 36 + 6}px`,
+                          }}
+                          className="absolute left-full z-[70] ml-2 w-[210px] max-w-[calc(80vw-12px)] rounded-xl border border-neutral-200 bg-white p-1.5 shadow-lg dark:border-neutral-800 dark:bg-[#161311]"
+                          onMouseEnter={() => {
+                            if (platformsTimerRef.current) clearTimeout(platformsTimerRef.current)
+                          }}
                         >
-                          <span className="text-lg shrink-0 leading-none">{icon}</span>
-                          <div className="flex-1 min-w-0">
-                            <div className={`text-[13px] font-semibold leading-tight ${isActive ? "text-[#b47b53]" : ""}`}>
-                              {t.name}
-                            </div>
-                            {desc && (
-                              <div className="text-[11px] text-muted-foreground mt-0.5 leading-tight">
-                                {desc}
-                              </div>
-                            )}
+                          <div>
+                            {(TOOLS_BY_PLATFORM[activePlatform] || []).map((tool) => {
+                              const href = tool.slug === "youtube-to-mp3" ? "/" : `/${tool.slug}`
+                              return (
+                                <Link
+                                  key={tool.slug}
+                                  href={href}
+                                  onClick={() => {
+                                    setPlatformsOpen(false)
+                                    setActivePlatform(null)
+                                  }}
+                                  className="block rounded-md px-2 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-100/60 dark:text-neutral-300 dark:hover:bg-neutral-800/40"
+                                >
+                                  {tool.name}
+                                </Link>
+                              )
+                            })}
                           </div>
-                          <ArrowRight className={`h-3.5 w-3.5 shrink-0 transition-all duration-200 ${isActive
-                              ? "text-[#b47b53] opacity-100 translate-x-0"
-                              : "opacity-0 -translate-x-1 group-hover:opacity-50 group-hover:translate-x-0"
-                            }`} />
-                        </Link>
-                      )
-                    })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 </motion.div>
               )}
