@@ -41,3 +41,21 @@
 ## Optional Extended Documentation
 
 - [Full Extended Documentation (LLMs Full)](https://getdevbrew.vercel.app/llms-full.txt): Detailed developer documentation, error handling guidelines, and complete platform FAQs.
+
+## Current Guide Catalog
+
+The site also publishes long-form guides covering platform workflows, formats, watermark questions, free versus paid alternatives, and tool comparisons:
+
+- [Download YouTube Shorts as MP4](https://getdevbrew.vercel.app/blog/how-to-download-youtube-shorts-as-mp4)
+- [TikTok Downloader for iPhone, Android, and PC](https://getdevbrew.vercel.app/blog/tiktok-downloader-for-iphone-android-and-pc)
+- [Download Instagram Reels Without an App](https://getdevbrew.vercel.app/blog/how-to-download-instagram-reels-without-app)
+- [Save Twitter / X Videos to Camera Roll](https://getdevbrew.vercel.app/blog/how-to-save-twitter-x-videos-to-camera-roll)
+- [SoundCloud Playlist and DJ Set Downloader Guide](https://getdevbrew.vercel.app/blog/soundcloud-playlist-and-dj-set-downloader-guide)
+- [YouTube to MP3 vs MP4 Format Guide](https://getdevbrew.vercel.app/blog/youtube-to-mp3-vs-mp4-which-format-to-use)
+- [Best YouTube Downloader Alternatives: Free and Paid](https://getdevbrew.vercel.app/blog/best-youtube-downloader-alternatives-free-and-paid)
+- [Best Watermark-Free Video Downloaders Compared](https://getdevbrew.vercel.app/blog/best-watermark-free-video-downloaders-compared)
+- [Best Social Media Video Downloader Alternatives](https://getdevbrew.vercel.app/blog/best-social-media-video-downloader-alternatives)
+
+## Search Intent Coverage
+
+Content covers YouTube Shorts and YT Shorts downloads, Instagram Reels, TikTok and X videos, SoundCloud tracks and DJ sets, MP3/MP4/M4A/WAV/FLAC choices, 1080p and 4K video, no-watermark questions, mobile downloads, free versus paid services, and alternatives to platform-specific tools.

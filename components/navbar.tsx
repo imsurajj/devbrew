@@ -79,7 +79,13 @@ export function Navbar({ currentSlug }: NavbarProps) {
     platformsTimerRef.current = setTimeout(() => {
       setPlatformsOpen(false)
       setActivePlatform(null)
-    }, 2000)
+    }, 1500)
+  }
+
+  const closePlatforms = () => {
+    if (platformsTimerRef.current) clearTimeout(platformsTimerRef.current)
+    setPlatformsOpen(false)
+    setActivePlatform(null)
   }
 
   return (
@@ -214,6 +220,8 @@ export function Navbar({ currentSlug }: NavbarProps) {
           </div>
 
           <Link
+            onMouseEnter={closePlatforms}
+            onFocus={closePlatforms}
             className="hidden rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-neutral-200/50 hover:text-foreground dark:hover:bg-neutral-800/60 sm:block"
             href="/blog"
           >
@@ -221,6 +229,8 @@ export function Navbar({ currentSlug }: NavbarProps) {
           </Link>
 
           <Link
+            onMouseEnter={closePlatforms}
+            onFocus={closePlatforms}
             className="hidden rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-neutral-200/50 hover:text-foreground dark:hover:bg-neutral-800/60 sm:block"
             href="/faq"
           >
@@ -228,6 +238,8 @@ export function Navbar({ currentSlug }: NavbarProps) {
           </Link>
 
           <Link
+            onMouseEnter={closePlatforms}
+            onFocus={closePlatforms}
             className="hidden rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-neutral-200/50 hover:text-foreground dark:hover:bg-neutral-800/60 sm:block"
             href="/contact"
           >
@@ -238,6 +250,8 @@ export function Navbar({ currentSlug }: NavbarProps) {
           <button
             type="button"
             onClick={toggleTheme}
+            onMouseEnter={closePlatforms}
+            onFocus={closePlatforms}
             aria-label="Toggle theme"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-foreground/75 hover:text-foreground hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors"
           >

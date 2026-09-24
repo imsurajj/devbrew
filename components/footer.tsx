@@ -2,71 +2,68 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ALL_TOOLS_LIST } from "@/lib/tools-config"
+import { usePathname } from "next/navigation"
+import { BLOG_POSTS } from "@/lib/blog-data"
+import { ALL_TOOLS_LIST, TOOLS_CONFIG } from "@/lib/tools-config"
 
 export function Footer() {
+  const pathname = usePathname()
+  const currentToolSlug = pathname === "/" ? "youtube-to-mp3" : pathname.split("/")[1]
+  const currentTool = TOOLS_CONFIG[currentToolSlug]
+  const currentBlog = pathname.startsWith("/blog/")
+    ? BLOG_POSTS.find((post) => `/blog/${post.slug}` === pathname)
+    : undefined
+  const currentPlatform = currentTool?.platform
+    || ALL_TOOLS_LIST.find((tool) => tool.slug === currentBlog?.featuredTool.slug)?.platform
+
+  const latestGuides = [...BLOG_POSTS]
+    .filter((post) => {
+      if (!currentPlatform) return true
+      return ALL_TOOLS_LIST.find((tool) => tool.slug === post.featuredTool.slug)?.platform === currentPlatform
+    })
+    .sort((first, second) => second.updatedAt.localeCompare(first.updatedAt))
+    .slice(0, 4)
+
   return (
     <footer id="contact" className="mt-20 border-t border-neutral-200 dark:border-neutral-800/80">
       <div className="mx-auto w-full max-w-[1040px] px-5 py-10">
-        {/* Tools Quick Links */}
-        <div className="mb-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-            Popular Converters & Downloaders
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {ALL_TOOLS_LIST.map((tool) => {
-              const href = tool.slug === "youtube-to-mp3" ? "/" : `/${tool.slug}`
-              return (
-                <Link
-                  key={tool.slug}
-                  href={href}
-                  className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#181513]/70 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-foreground hover:border-[#b47b53] transition-colors"
-                >
-                  {tool.name}
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-
         {/* Guides Quick Links */}
-        <div className="mb-8 border-t border-neutral-200/60 dark:border-neutral-800/60 pt-6">
+        <div className="mb-8">
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Popular Tutorials & Guides
+              Latest {currentPlatform ? `${currentPlatform} ` : ""}Guides
             </p>
             <Link
               href="/blog"
-              className="text-xs font-semibold text-[#b47b53] hover:underline"
+              className="text-xs font-semibold text-[#b47b53] transition-colors hover:text-foreground"
             >
-              View All Guides →
+              Read all guides →
             </Link>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/blog/how-to-download-tiktok-videos-without-watermark"
-              className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#181513]/70 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-foreground hover:border-[#b47b53] transition-colors"
-            >
-              How to Download TikTok Without Watermark
-            </Link>
-            <Link
-              href="/blog/how-to-convert-youtube-to-mp3-320kbps"
-              className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#181513]/70 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-foreground hover:border-[#b47b53] transition-colors"
-            >
-              Convert YouTube to 320kbps MP3
-            </Link>
-            <Link
-              href="/blog/how-to-download-youtube-videos-in-1080p-4k-mp4"
-              className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#181513]/70 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-foreground hover:border-[#b47b53] transition-colors"
-            >
-              Download YouTube 1080p MP4
-            </Link>
-            <Link
-              href="/blog/how-to-save-instagram-reels-and-videos-to-phone"
-              className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#181513]/70 px-2.5 py-1 text-xs text-neutral-600 dark:text-neutral-400 hover:text-foreground hover:border-[#b47b53] transition-colors"
-            >
-              Save Instagram Reels to Camera Roll
-            </Link>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
+            {latestGuides.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex min-h-40 flex-col justify-between rounded-xl border border-neutral-200/90 bg-neutral-50/50 p-4 transition-all hover:border-[#b47b53]/50 hover:bg-neutral-100/50 dark:border-neutral-800/80 dark:bg-[#181513]/60 dark:hover:bg-[#181513]"
+              >
+                <span>
+                  <span className="flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
+                    <span className="rounded-md bg-neutral-200/60 px-1.5 py-0.5 font-semibold text-foreground dark:bg-neutral-800">
+                      {post.tag}
+                    </span>
+                    <span>{post.readTime}</span>
+                  </span>
+                  <span className="mt-2 block line-clamp-3 text-sm font-bold leading-snug text-foreground transition-colors group-hover:text-[#b47b53]">
+                    {post.title}
+                  </span>
+                  <span className="mt-2 block line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {post.excerpt}
+                  </span>
+                </span>
+                <span className="mt-3 text-xs font-semibold text-[#b47b53]">Read guide →</span>
+              </Link>
+            ))}
           </div>
         </div>
 

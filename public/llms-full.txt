@@ -90,3 +90,38 @@ Yes. It extracts the raw video feed from CDN edge servers before the moving wate
 
 ### Can private videos be downloaded?
 No. To protect user privacy, only publicly accessible links can be parsed and converted.
+
+---
+
+## Expanded Guide and Alternative Coverage
+
+The blog is organized around real user intent rather than one generic downloader page. Each article links to a featured DevBrew tool first and then explains the relevant platform, format, device workflow, quality limits, and responsible-use boundaries.
+
+### YouTube and YouTube Shorts
+
+- [YouTube Shorts MP4 guide](https://getdevbrew.vercel.app/blog/how-to-download-youtube-shorts-as-mp4) covers Shorts, YT Shorts, vertical video, MP4 with sound, mobile downloads, and troubleshooting.
+- [YouTube MP3 vs MP4 guide](https://getdevbrew.vercel.app/blog/youtube-to-mp3-vs-mp4-which-format-to-use) explains when to choose MP3 for audio and MP4 for visual content, plus storage and compatibility.
+- [YouTube alternatives comparison](https://getdevbrew.vercel.app/blog/best-youtube-downloader-alternatives-free-and-paid) compares a free browser workflow with paid desktop alternatives, queues, installers, and safety checks.
+
+### TikTok, Instagram, and Short-Form Video
+
+- [TikTok mobile guide](https://getdevbrew.vercel.app/blog/tiktok-downloader-for-iphone-android-and-pc) covers iPhone, Android, PC, MP4, audio, camera roll, and watermark expectations.
+- [Instagram Reels without an app](https://getdevbrew.vercel.app/blog/how-to-download-instagram-reels-without-app) covers public Reels, video posts, carousel media, MP4, audio, and no-login browser workflows.
+- [Watermark-free downloader comparison](https://getdevbrew.vercel.app/blog/best-watermark-free-video-downloaders-compared) explains the difference between not adding a watermark and removing one permanently baked into a source file.
+
+### X/Twitter and SoundCloud
+
+- [X video camera-roll guide](https://getdevbrew.vercel.app/blog/how-to-save-twitter-x-videos-to-camera-roll) covers x.com, twitter.com, MP4, looped GIF posts, iPhone, Android, and public-post limits.
+- [SoundCloud playlist and DJ set guide](https://getdevbrew.vercel.app/blog/soundcloud-playlist-and-dj-set-downloader-guide) covers tracks, sets, podcasts, MP3 quality, metadata, organization, and long audio files.
+
+### Formats and Technical Expectations
+
+Supported output families vary by tool and source. Audio-focused routes may expose MP3, M4A, WAV, or FLAC. Video-focused routes may expose MP4 in available 720p, 1080p, 2K, or 4K qualities. The original platform upload controls the maximum genuine quality; a converter cannot create detail that was not present in the source.
+
+MP3 is generally the practical choice for music, podcasts, lectures, and speech. MP4 is appropriate when the picture matters, including Shorts, Reels, tutorials, recipes, workouts, and social videos. WAV and FLAC are useful only when the source and playback workflow support the expected fidelity; converting a compressed source to lossless does not restore lost detail.
+
+### Free, Paid, and Alternative-Tool Guidance
+
+Free browser tools are convenient for occasional public-media downloads, mobile use, and simple format conversion. Paid desktop tools may add queues, batch processing, naming controls, or library management. Price alone does not prove quality or safety. Users should check permissions, installers, subscriptions, privacy policies, and whether a service asks for passwords, cookies, notification access, or private-account access.
+
+The [social media downloader alternatives guide](https://getdevbrew.vercel.app/blog/best-social-media-video-downloader-alternatives) maps each supported platform to its relevant DevBrew route. Only public links and permission-based use are supported; private content, credential collection, and unauthorized redistribution are outside the service boundary.
