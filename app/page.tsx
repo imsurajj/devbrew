@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { TOOLS_CONFIG } from "@/lib/tools-config"
 import { ToolPageClient } from "@/components/tool-page-client"
 import { SeoSchema } from "@/components/seo-schema"
+import { LandingSplash } from "@/components/landing-splash"
 
 const tool = TOOLS_CONFIG["youtube-to-mp3"]
 
@@ -40,6 +41,7 @@ export default function Home() {
     <>
       <SeoSchema tool={tool} url="https://getdevbrew.vercel.app" />
       <ToolPageClient tool={tool} />
+      <LandingSplash />
     </>
   )
 }
