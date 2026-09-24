@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!tool) {
     return {
-      title: "Tool Not Found - DevBrew",
+      title: "Tool Not Found - Free Media Downloader",
     }
   }
 
@@ -37,14 +37,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: tool.metaTitle,
       description: tool.metaDescription,
       url: canonicalUrl,
-      siteName: "DevBrew",
+      siteName: "Media Downloader",
       type: "website",
       images: [
         {
           url: "/banner.png",
           width: 1200,
           height: 630,
-          alt: `${tool.name} - DevBrew Universal Downloader`,
+          alt: `${tool.name} - Free Online Media Converter`,
         },
       ],
     },

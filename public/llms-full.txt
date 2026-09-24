@@ -1,0 +1,92 @@
+# Free Online Media Downloader & Video/Audio Converter - Full System Documentation
+
+## Overview
+This platform provides free, browser-based media conversion and downloading tools for public media hosted across major platforms: YouTube, TikTok, Instagram, Twitter / X, and SoundCloud. The service operates without user accounts, browser plugins, or software downloads.
+
+---
+
+## Available Tools
+
+### 1. YouTube to MP3 Converter
+- **URL**: `https://getdevbrew.vercel.app/`
+- **Supported Inputs**: Standard YouTube URLs (`https://www.youtube.com/watch?v=...`), Short URLs (`https://youtu.be/...`), YouTube Music URLs.
+- **Available Formats**: MP3 (320kbps, 128kbps), M4A (AAC), WAV, FLAC.
+- **Key Feature**: Extracts master audio stream without recompression artifacts.
+
+### 2. TikTok Downloader Without Watermark
+- **URL**: `https://getdevbrew.vercel.app/tiktok-downloader`
+- **Supported Inputs**: Mobile share links (`vt.tiktok.com/...`, `vm.tiktok.com/...`), Web URLs (`tiktok.com/@user/video/...`).
+- **Available Formats**: MP4 (No Watermark), MP4 (HD Quality), MP3 Audio.
+- **Key Feature**: Fetches the original clean video stream from the content delivery network prior to watermark overlay.
+
+### 3. YouTube to MP4 Downloader
+- **URL**: `https://getdevbrew.vercel.app/youtube-to-mp4`
+- **Supported Inputs**: YouTube video links and shorts.
+- **Available Formats**: MP4 (1080p Full HD), MP4 (720p), MP4 (4K UHD), MP3.
+- **Key Feature**: Merges separate DASH audio and video streams into a unified MP4 file playable on any hardware.
+
+### 4. Instagram Downloader
+- **URL**: `https://getdevbrew.vercel.app/instagram-downloader`
+- **Supported Inputs**: Public Instagram Reels (`instagram.com/reel/...`), Post URLs (`instagram.com/p/...`).
+- **Available Formats**: MP4 Video, MP3 Audio, JPG Photo.
+- **Key Feature**: Preserves original H.264 video encoding without quality degradation.
+
+### 5. Twitter / X Video Downloader
+- **URL**: `https://getdevbrew.vercel.app/twitter-downloader`
+- **Supported Inputs**: Tweet URLs (`x.com/.../status/...` or `twitter.com/.../status/...`).
+- **Available Formats**: MP4 (1080p), MP4 (720p), MP3 Audio.
+- **Key Feature**: Automatically converts looped Twitter GIF posts into standard MP4 video files.
+
+### 6. SoundCloud to MP3 Downloader
+- **URL**: `https://getdevbrew.vercel.app/soundcloud-downloader`
+- **Supported Inputs**: SoundCloud track URLs and playlist links.
+- **Available Formats**: MP3 (320kbps), MP3 (128kbps), WAV, FLAC.
+- **Key Feature**: Retains full ID3 tags, artist metadata, and embeds original high-resolution album artwork.
+
+---
+
+## Detailed Step-by-Step Instructions
+
+### How to Save Videos on iPhone & iPad (iOS Safari)
+1. Open the video or audio link on YouTube, TikTok, Instagram, Twitter, or SoundCloud.
+2. Tap the Share icon and choose "Copy Link".
+3. Open Safari and navigate to the relevant tool on this site.
+4. Paste the URL into the input field and choose your desired format.
+5. Tap "Convert" and then "Download".
+6. In Safari, tap the download icon in the address bar. Tap the file to open it in the Files app.
+7. To save video directly to your Camera Roll (Photos app), tap the iOS Share button on the file in Files and tap "Save Video".
+
+### How to Save on Android (Chrome / Brave / Samsung Internet)
+1. Copy the media link from your preferred social app.
+2. Open Chrome and paste the URL into the converter box.
+3. Click "Convert" and "Download".
+4. The file automatically saves to your device's "Downloads" folder and instantly appears in Google Photos / Gallery.
+
+---
+
+## Support, Knowledge Base & Legal Links
+
+- **FAQ Center**: `https://getdevbrew.vercel.app/faq`
+- **Privacy Policy**: `https://getdevbrew.vercel.app/privacy`
+- **Terms of Service**: `https://getdevbrew.vercel.app/terms`
+- **DMCA & Copyright Compliance**: `https://getdevbrew.vercel.app/dmca`
+- **Contact Support**: `https://getdevbrew.vercel.app/contact`
+
+---
+
+## Frequently Asked Questions
+
+### Is the service free?
+Yes, all tools are 100% free with unlimited conversions.
+
+### Are there any daily download limits?
+No daily or hourly download limits are enforced.
+
+### Does the TikTok downloader work without watermarks?
+Yes. It extracts the raw video feed from CDN edge servers before the moving watermark watermark is stamped onto the video.
+
+### What is the difference between 128 kbps and 320 kbps MP3?
+128 kbps is standard compressed streaming audio, while 320 kbps is near-lossless acoustic fidelity with full frequency response (up to 20kHz), ideal for quality headphones and car audio.
+
+### Can private videos be downloaded?
+No. To protect user privacy, only publicly accessible links can be parsed and converted.

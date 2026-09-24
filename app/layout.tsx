@@ -23,17 +23,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://getdevbrew.vercel.app"),
   title: {
-    default: "DevBrew - Free YouTube to MP3 & Media Downloader",
-    template: "%s | DevBrew",
+    default: "Free Media Downloader & Video to MP3/MP4 Converter Online",
+    template: "%s",
   },
   description:
-    "Free, ad-free online media converter by DevBrew. Download MP3 and MP4 from YouTube, TikTok, Instagram, Twitter / X, and SoundCloud in up to 320kbps & 4K HD with zero software.",
+    "Free online media downloader and converter. Download MP3 and MP4 from YouTube, TikTok, Instagram, Twitter / X, and SoundCloud in up to 320kbps & 1080p HD without software or popups.",
   keywords: [
-    "devbrew",
     "youtube to mp3",
     "youtube to mp3 converter",
+    "youtube video download",
+    "free youtube video downloader",
     "youtube mp3 downloader 320kbps",
     "tiktok downloader without watermark",
+    "tiktok video download without watermark",
+    "instagram reel download",
+    "download instagram reel",
     "instagram reels downloader",
     "twitter video downloader",
     "soundcloud to mp3 320kbps",
@@ -41,10 +45,11 @@ export const metadata: Metadata = {
     "y2mate alternative",
     "how to convert youtube to mp3 online",
     "safe youtube converter no virus",
+    "free online video downloader",
   ],
-  authors: [{ name: "DevBrew" }],
-  creator: "DevBrew",
-  publisher: "DevBrew",
+  authors: [{ name: "Media Downloader" }],
+  creator: "Media Downloader",
+  publisher: "Media Downloader",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
@@ -65,11 +70,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "DevBrew - Free YouTube to MP3 & Media Downloader",
+    title: "Free Online Media Downloader & Audio/Video Converter",
     description:
       "Download videos and audio from YouTube, TikTok, Instagram, Twitter / X, and SoundCloud without watermarks or ads.",
     url: "https://getdevbrew.vercel.app",
-    siteName: "DevBrew",
+    siteName: "Media Downloader",
     locale: "en_US",
     type: "website",
     images: [
@@ -77,13 +82,13 @@ export const metadata: Metadata = {
         url: "/banner.png",
         width: 1200,
         height: 630,
-        alt: "DevBrew - Universal Media Downloader & MP3/MP4 Converter",
+        alt: "Universal Media Downloader & MP3/MP4 Converter",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DevBrew - Free Media Downloader & MP3 / MP4 Converter",
+    title: "Free Online Media Downloader & Video/Audio Converter",
     description:
       "Download MP3 audio and MP4 videos from YouTube, TikTok, Instagram, Twitter / X and SoundCloud ad-free.",
     images: ["/banner.png"],

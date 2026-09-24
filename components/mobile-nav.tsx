@@ -61,7 +61,7 @@ export function MobileNav({
                 alt="DevBrew logo"
                 className="h-7 w-7 rounded-lg object-contain"
               />
-              <span className="text-xl font-bold tracking-tight text-white">devbrew</span>
+              <span className="text-xl font-bold tracking-tight text-white">DevBrew</span>
             </Link>
 
             {/* Right icons: Borderless theme toggle + close button */}
@@ -101,9 +101,8 @@ export function MobileNav({
               >
                 <span>Platforms</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
-                    platformsOpen ? "rotate-180 text-[#b47b53]" : ""
-                  }`}
+                  className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${platformsOpen ? "rotate-180 text-[#b47b53]" : ""
+                    }`}
                 />
               </button>
 
@@ -126,11 +125,10 @@ export function MobileNav({
                           key={tool.slug}
                           href={href}
                           onClick={onClose}
-                          className={`flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${
-                            isActive
+                          className={`flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs font-medium transition-colors ${isActive
                               ? "bg-[#b47b53]/20 text-[#c4865c] font-semibold"
                               : "text-neutral-400 hover:text-white hover:bg-neutral-800/40"
-                          }`}
+                            }`}
                         >
                           <span className="flex items-center gap-2">
                             <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#b47b53]" />
@@ -156,9 +154,8 @@ export function MobileNav({
               >
                 <span>Formats</span>
                 <ChevronDown
-                  className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${
-                    formatsOpen ? "rotate-180 text-[#b47b53]" : ""
-                  }`}
+                  className={`h-4 w-4 text-neutral-400 transition-transform duration-200 ${formatsOpen ? "rotate-180 text-[#b47b53]" : ""
+                    }`}
                 />
               </button>
 
@@ -216,28 +213,40 @@ export function MobileNav({
               </a>
             </div>
 
+            {/* Guides & blog Link */}
+            <div className="py-3">
+              <Link
+                href="/blog"
+                onClick={onClose}
+                className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
+              >
+                <span>Guides & Blog</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
+              </Link>
+            </div>
+
             {/* FAQ Link */}
             <div className="py-3">
-              <a
-                href="#faq"
+              <Link
+                href="/faq"
                 onClick={onClose}
                 className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
               >
                 <span>FAQ</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
-              </a>
+              </Link>
             </div>
 
-            {/* Guides & blog Link */}
+            {/* Contact Link */}
             <div className="py-3">
-              <a
-                href="#how-it-works"
+              <Link
+                href="/contact"
                 onClick={onClose}
                 className="flex items-center justify-between text-sm font-semibold tracking-tight text-white hover:text-[#b47b53] transition-colors"
               >
-                <span>Guides & blog</span>
+                <span>Contact & Support</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-neutral-400" />
-              </a>
+              </Link>
             </div>
           </div>
 

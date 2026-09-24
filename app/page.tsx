@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     title: tool.metaTitle,
     description: tool.metaDescription,
     url: "https://getdevbrew.vercel.app",
-    siteName: "DevBrew",
+    siteName: "Media Downloader",
     type: "website",
     images: [
       {
         url: "/banner.png",
         width: 1200,
         height: 630,
-        alt: "DevBrew - Free YouTube to MP3 Converter & Downloader",
+        alt: `${tool.name} - Free High Quality Media Converter`,
       },
     ],
   },

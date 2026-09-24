@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/imsurajj/devbrew/blob/main/LICENSE"><img src="https://img.shields.io/github/license/imsurajj/devbrew?style=flat-square" alt="License MIT" /></a>
-  <a href="https://github.com/imsurajj/devbrew/stargazers"><img src="https://img.shields.io/github/stars/imsurajj/devbrew?style=flat-square" alt="Stars" /></a>
+  <a href="https://github.com/imsurajj/DevBrew/blob/main/LICENSE"><img src="https://img.shields.io/github/license/imsurajj/DevBrew?style=flat-square" alt="License MIT" /></a>
+  <a href="https://github.com/imsurajj/DevBrew/stargazers"><img src="https://img.shields.io/github/stars/imsurajj/DevBrew?style=flat-square" alt="Stars" /></a>
   <img src="https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss" alt="Tailwind v4" />
 </p>
@@ -33,8 +33,8 @@
 
 ```bash
 # 1. Clone
-git clone https://github.com/imsurajj/devbrew.git
-cd devbrew
+git clone https://github.com/imsurajj/DevBrew.git
+cd DevBrew
 
 # 2. Install dependencies
 npm install
@@ -59,7 +59,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## 🗂 Project Structure
 
 ```
-devbrew/
+DevBrew/
 ├── app/
 │   ├── [tool]/        # Dynamic tool pages
 │   ├── globals.css    # Global theme & CSS vars

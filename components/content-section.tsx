@@ -32,10 +32,10 @@ export function ContentSection({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: Conten
   return (
     <>
       {/* Divider */}
-      <div className="my-[4.5rem] h-px w-full bg-neutral-200 dark:bg-neutral-800/80" />
+      <div className="my-[2rem] h-px w-full bg-neutral-200 dark:bg-neutral-800/80" />
 
       {/* Feature Highlights Grid */}
-      <section id="formats" className="mx-auto max-w-[800px] px-5 mb-14">
+      <section id="formats" className="mx-auto max-w-[960px] px-5 mb-14">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {tool.features.map((feat) => (
             <div
@@ -51,7 +51,7 @@ export function ContentSection({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: Conten
       </section>
 
       {/* SEO Article & Documentation */}
-      <section id="how-it-works" className="mx-auto max-w-[800px] px-5">
+      <section id="how-it-works" className="mx-auto max-w-[960px] px-5">
         <article className="text-left space-y-6">
           <p className="leading-relaxed text-muted-foreground text-[15px]">
             {tool.article.intro}

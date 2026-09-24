@@ -14,7 +14,7 @@ export function SeoSchema({ tool, url = "https://getdevbrew.vercel.app" }: SeoSc
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: `DevBrew - ${tool.headline}`,
+    name: tool.headline,
     url: currentUrl,
     image: `${url}/banner.png`,
     description: tool.subtitle,
@@ -49,7 +49,7 @@ export function SeoSchema({ tool, url = "https://getdevbrew.vercel.app" }: SeoSc
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: `How to Use ${tool.headline}`,
-    description: `Step-by-step guide to download and convert media using DevBrew ${tool.name}.`,
+    description: `Step-by-step guide to download and convert media using ${tool.name}.`,
     step: [
       {
         "@type": "HowToStep",
@@ -61,7 +61,7 @@ export function SeoSchema({ tool, url = "https://getdevbrew.vercel.app" }: SeoSc
         "@type": "HowToStep",
         position: 2,
         name: "Paste and select format",
-        text: `Paste the copied link into DevBrew search bar and select ${tool.defaultFormat}.`,
+        text: `Paste the copied link into the converter input bar and select ${tool.defaultFormat}.`,
       },
       {
         "@type": "HowToStep",

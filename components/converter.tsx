@@ -135,7 +135,7 @@ export function Converter({ tool = TOOLS_CONFIG["youtube-to-mp3"] }: ConverterPr
   }
 
   return (
-    <section id="converter" className="mx-auto mt-7 max-w-[768px] px-4">
+    <section id="converter" className="mx-auto mt-7 max-w-[920px] px-4">
       {/* Input Form Card - Fixed light and dark mode colors */}
       <div className="w-full">
         <form onSubmit={handleConvert}>

@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { motion, AnimatePresence } from "motion/react"
 import { Navbar } from "@/components/navbar"
-import { MobileNav } from "@/components/mobile-nav"
 import { Converter } from "@/components/converter"
 import { ContentSection } from "@/components/content-section"
 import { Footer } from "@/components/footer"
@@ -24,7 +24,6 @@ const PROMO_ITEMS = [
 ]
 
 export function ToolPageClient({ tool }: ToolPageClientProps) {
-  const [mobileNavOpen, setMobileNavOpen] = React.useState(false)
   const [promoIndex, setPromoIndex] = React.useState(0)
 
   // Cycle promo messages with fade animation every 3.5 seconds
@@ -48,31 +47,19 @@ export function ToolPageClient({ tool }: ToolPageClientProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      {/* Mobile Navigation Drawer */}
-      <MobileNav
-        isOpen={mobileNavOpen}
-        onClose={() => setMobileNavOpen(false)}
-        onStartConverting={handleStartConverting}
-        currentSlug={tool.slug}
-      />
-
-      {/* Top Header Navbar with Platforms and Formats dropdowns */}
-      <Navbar
-        onOpenMobileNav={() => setMobileNavOpen(true)}
-        currentSlug={tool.slug}
-      />
+      {/* Top Header Navbar */}
+      <Navbar currentSlug={tool.slug} />
 
       {/* Main Content Area */}
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="mx-auto max-w-[760px] px-5 pt-10 sm:pt-16 text-center">
-          {/* Animated Promo Badge with smooth fade */}
+        <section className="mx-auto max-w-[920px] px-5 pt-10 sm:pt-16 text-center">
+          {/* Animated Promo Badge — no pulse, arrow on hover */}
           <div className="flex justify-center mb-4">
             <Link
               href={PROMO_ITEMS[promoIndex].href}
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-200/90 bg-white px-3.5 py-1 text-xs font-semibold text-[#b47b53] shadow-xs hover:border-[#b47b53]/50 transition-all dark:border-neutral-800 dark:bg-[#191512]"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-neutral-200/90 bg-white px-3.5 py-1 text-xs font-semibold text-[#b47b53] shadow-xs hover:border-[#b47b53]/50 transition-all dark:border-neutral-800 dark:bg-[#191512]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#b47b53] shrink-0 animate-pulse" />
               <AnimatePresence mode="wait">
                 <motion.span
                   key={promoIndex}
@@ -85,6 +72,7 @@ export function ToolPageClient({ tool }: ToolPageClientProps) {
                   {PROMO_ITEMS[promoIndex].text}
                 </motion.span>
               </AnimatePresence>
+              <ArrowRight className="h-3 w-3 shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
             </Link>
           </div>
 

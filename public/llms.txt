@@ -1,0 +1,43 @@
+# Free Online Media Downloader & Video/Audio Converter
+
+> A high-speed, ad-free web platform for downloading and converting video and audio streams from YouTube, TikTok, Instagram, Twitter / X, and SoundCloud in up to 320kbps MP3 audio and 1080p/4K MP4 video. No registration, software installation, or subscriptions required.
+
+## Core Online Tools
+
+- [YouTube to MP3 Converter](https://getdevbrew.vercel.app/): Convert YouTube videos to pristine 320kbps or 128kbps MP3 audio. Fast cloud extraction without queue delay.
+- [TikTok Downloader Without Watermark](https://getdevbrew.vercel.app/tiktok-downloader): Download TikTok videos in original HD MP4 without the bouncing watermark logo. Also extract original background audio to MP3.
+- [YouTube to MP4 Downloader](https://getdevbrew.vercel.app/youtube-to-mp4): Save YouTube videos in 1080p Full HD, 2K, or 4K MP4 format with high-bitrate synchronized audio.
+- [Instagram Downloader](https://getdevbrew.vercel.app/instagram-downloader): Download Instagram Reels, videos, and carousel photo sets in original quality with zero re-compression.
+- [Twitter / X Video Downloader](https://getdevbrew.vercel.app/twitter-downloader): Save videos and animated GIFs from X (Twitter) in 1080p HD MP4 format directly to your device.
+- [SoundCloud to MP3 Downloader](https://getdevbrew.vercel.app/soundcloud-downloader): Convert SoundCloud songs, remixes, and 2+ hour live DJ sets into 320kbps MP3 with embedded album artwork metadata.
+
+## In-Depth Guides & Tutorials
+
+- [Blog & Guides Index](https://getdevbrew.vercel.app/blog): Comprehensive tutorials, audio bitrate breakdowns, codec guides, and platform tips.
+- [How to Download TikTok Videos Without Watermark](https://getdevbrew.vercel.app/blog/how-to-download-tiktok-videos-without-watermark): Step-by-step guide for iOS Safari, Android Chrome, and PC.
+- [How to Convert YouTube to MP3 in 320kbps](https://getdevbrew.vercel.app/blog/how-to-convert-youtube-to-mp3-320kbps): Audio quality comparison (128kbps vs 320kbps) and conversion tutorial.
+- [How to Download YouTube Videos in 1080p MP4](https://getdevbrew.vercel.app/blog/how-to-download-youtube-videos-in-1080p-4k-mp4): Explanation of YouTube DASH streams and high-resolution rendering.
+- [How to Save Instagram Reels to Camera Roll](https://getdevbrew.vercel.app/blog/how-to-save-instagram-reels-and-videos-to-phone): Direct saving methods for iPhone Files/Camera Roll and Android Gallery.
+- [How to Download Twitter / X Videos & GIFs](https://getdevbrew.vercel.app/blog/how-to-download-twitter-x-videos-and-gifs): How to convert looped Twitter GIFs and high-resolution tweet videos to MP4.
+- [How to Download SoundCloud Songs to 320kbps MP3](https://getdevbrew.vercel.app/blog/how-to-download-soundcloud-songs-to-mp3-320kbps): Extract master audio and preserve ID3 tags and album cover art.
+- [Best Free Online Media Downloaders Comparison](https://getdevbrew.vercel.app/blog/best-free-online-media-downloaders-comparison): Complete 2026 feature comparison and safety checklist.
+
+## Support, Knowledge Base & Legal
+
+- [Frequently Asked Questions (FAQ)](https://getdevbrew.vercel.app/faq): Categorized question and answer center covering audio bitrates, video resolutions, mobile downloads, and troubleshooting.
+- [Privacy Policy](https://getdevbrew.vercel.app/privacy): Details on our strict zero-logging, account-free, and ephemeral processing architecture.
+- [Terms of Service](https://getdevbrew.vercel.app/terms): Usage conditions, fair-use guidelines, and service disclaimers.
+- [DMCA & Copyright Compliance](https://getdevbrew.vercel.app/dmca): DMCA policy, stateless proxy conversion explanation, and takedown notice submission.
+- [Contact Support](https://getdevbrew.vercel.app/contact): Technical support, feedback, and inquiry channels.
+
+## Technical Specifications
+
+- **Audio Formats Supported**: MP3 (128kbps, 320kbps), M4A (AAC), WAV, FLAC.
+- **Video Formats Supported**: MP4 (1080p Full HD, 720p, 4K UHD 60FPS).
+- **Watermark Removal**: Extracts the raw source video directly from CDN before watermark rendering.
+- **Privacy & Safety**: Zero tracking cookies, zero ads or redirect pop-ups, no software installation, no account needed.
+- **Operating Systems**: iOS (Safari / Files app), Android (Chrome / Downloads), macOS, Windows, Linux.
+
+## Optional Extended Documentation
+
+- [Full Extended Documentation (LLMs Full)](https://getdevbrew.vercel.app/llms-full.txt): Detailed developer documentation, error handling guidelines, and complete platform FAQs.
